@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEE ART ♥</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="window">
+
+    <div class="titlebar">
+        <span>✿ lEE WEB - ART PROGRAM</span>
+        <span>\_ □ X</span>
+    </div>
+
+    <nav>
+        <button class="retro-btn" onclick="newCanvas()">New</button>
+        <button class="retro-btn" onclick="undo()">Undo</button>
+        <button class="retro-btn" onclick="clearCanvas()">Clear</button>
+        <button class="retro-btn" onclick="saveArt()">Save artwork</button>
+    </nav>
+
+    <header class="header">
+        <h1>𓏲 ๋࣭  ࣪ ˖LEe aRt wEb ๋࣭  ࣪ ˖</h1>
+        <p>⋅°❀⋆.ೃ࿔*:･ YOUR LITTLE CORNER OF CREATIVITY ⋅°❀⋆.ೃ࿔*:･</p>
+        <small>an online sketchbook for wandering minds</small>
+    </header>
+
+    <div class="marquee">
+        <span>
+            <img src="angel.gif.gif" alt="Angel stamp">
+            <img src="ilikeweird.jpg.gif" alt="Weird stamp">
+            <img src="shay.gif.gif" alt="Shay stamp">
+            <img src="miltanku.gif.gif" alt="Miltanku stamp">
+            <img src="ibleedsparklesandrainbows.gif.gif" alt="Sparkles stamp">
+            <img src="iamanalien.gif" alt="Alien stamp">
+            <img src="meta6.png" alt="Decorative stamp">
+            <img src="glowsinthedark.gif" alt="Glow stamp">
+            <img src="ilikeweird.jpg.gif" alt="Weird stamp">
+            <img src="angel.gif.gif" alt="Angel stamp">
+            <img src="ilikeweird.jpg.gif" alt="Weird stamp">
+            <img src="shay.gif.gif" alt="Shay stamp">
+            <img src="miltanku.gif.gif" alt="Miltanku stamp">
+            <img src="ibleedsparklesandrainbows.gif.gif" alt="Sparkles stamp">
+            <img src="iamanalien.gif" alt="Alien stamp">
+            <img src="meta6.png" alt="Decorative stamp">
+            <img src="glowsinthedark.gif" alt="Glow stamp">
+            <img src="ilikeweird.jpg.gif" alt="Weird stamp">
+            <img src="ilovestamps.gif" alt="Glow stamp">
+            <img src="meta.png" alt="Weird stamp">
+             <img src="angel.gif.gif" alt="Angel stamp">
+            <img src="ilikeweird.jpg.gif" alt="Weird stamp">
+            <img src="shay.gif.gif" alt="Shay stamp">
+            <img src="miltanku.gif.gif" alt="Miltanku stamp">
+            <img src="ibleedsparklesandrainbows.gif.gif" alt="Sparkles stamp">
+            <img src="iamanalien.gif" alt="Alien stamp">
+        </span>
+    </div>
+
+    <!-- MUSIC PLAYER -->
+    <div class="music-player">
+
+        <div class="music-info">
+            <span class="music-icon">♫</span>
+            <div>
+                <b>°❀⋆.ೃ࿔*:･𝚗𝚘𝚠 𝚙𝚕𝚊𝚢𝚒𝚗𝚐°❀⋆.ೃ࿔*:･</b>
+                <small id="song-title">flim.mp3</small>
+            </div>
+        </div>
+
+        <div class="music-controls">
+            <button class="retro-btn" id="play-btn">▶ PLAY</button>
+            <button class="retro-btn" id="mute-btn">♫ MUTE</button>
+        </div>
+
+        <div class="music-volume">
+            <label>VOLUME</label>
+            <input type="range" id="volume" min="0" max="100" value="50">
+        </div>
+
+        <audio id="background-music" loop autoplay>
+    <source src="flim.mp3.mp3" type="audio/mpeg">
+</audio>
+
+    </div>
+
+    <main class="main">
+
+        <!-- LEFT TOOL PANEL -->
+        <aside>
+
+            <section class="panel">
+                <h3>✿ drawing tools</h3>
+
+                <button class="retro-btn tool active" id="brush" onclick="setTool('brush')">
+                    <span>✎</span>  Brush
+                </button>
+
+                <button class="retro-btn tool" id="eraser" onclick="setTool('eraser')">
+                    <span>▱</span> Eraser
+                </button>
+
+                <label>Brush size: <span id="sizeValue">5</span>px</label>
+                <input type="range" id="size" min="1" max="60" value="5">
+
+                <label>Opacity: <span id="opacityValue">100</span>%</label>
+                <input type="range" id="opacity" min="1" max="100" value="100">
+            </section>
+
+            <section class="panel">
+                <h3>✿ colors</h3>
+
+                <label>Choose your color</label>
+                <input type="color" id="color" value="#333333">
+
+                <div class="palette">
+                    <div class="swatch" style="background:#222222" onclick="chooseColor('#222222')"></div>
+                    <div class="swatch" style="background:#ffffff" onclick="chooseColor('#ffffff')"></div>
+                    <div class="swatch" style="background:#c94747" onclick="chooseColor('#c94747')"></div>
+                    <div class="swatch" style="background:#e99c61" onclick="chooseColor('#e99c61')"></div>
+                    <div class="swatch" style="background:#e8d76b" onclick="chooseColor('#e8d76b')"></div>
+                    <div class="swatch" style="background:#8ca76d" onclick="chooseColor('#8ca76d')"></div>
+                    <div class="swatch" style="background:#4f886f" onclick="chooseColor('#4f886f')"></div>
+                    <div class="swatch" style="background:#7795b8" onclick="chooseColor('#7795b8')"></div>
+                    <div class="swatch" style="background:#a78db7" onclick="chooseColor('#a78db7')"></div>
+                    <div class="swatch" style="background:#d99aaa" onclick="chooseColor('#d99aaa')"></div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h3>✿ canvas actions</h3>
+
+                <button class="retro-btn tool" onclick="undo()">↶ Undo</button>
+                <button class="retro-btn tool" onclick="clearCanvas()">✕ Clear canvas</button>
+                <button class="retro-btn tool" onclick="saveArt()">↓ Download PNG</button>
+            </section>
+
+            <section class="panel">
+                <h3>•⩊•little reminder</h3>
+                <p>Don't worry about making perfect art.</p>
+                <p>Just draw whatever comes to mind. ♡</p>
+                <center>°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･</center>
+            </section>
+
+        </aside>
+
+        <!-- DRAWING WORKSPACE -->
+        <section class="workspace">
+
+            <div class="canvas-header">
+                <span>✎ untitled_sketch.png</span>
+                <span id="toolStatus">TOOL: BRUSH</span>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="drawingCanvas"></canvas>
+            </div>
+
+            <div class="status">
+                <span>● READY</span>
+                <span id="coordinates">X: 0 / Y: 0</span>
+                <span>LEE ART WEB ©</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- STUDIO NOTES -->
+    <section class="gallery">
+        <h3>𐔌՞ ܸ.ˬ.ܸ՞𐦯 ART notes</h3>
+
+        <div class="gallery-box">
+
+            <div class="art-note">
+                <div style="font-size:28px">𖤣.𖥧.𖡼.⚘</div>
+                <b>01. <i>Sketch</i></b>
+                <p><b>Every masterpiece starts with a messy little sketch. Go wild.</b></p>
+            </div>
+
+            <div class="art-note">
+                <div style="font-size:28px">𖡎</div>
+                <b>02. <i>Experiment</i></b>
+                <p><b>Mix, blend, erase, repeat. There are no rules here.</b></p>
+            </div>
+
+            <div class="art-note">
+                <div style="font-size:28px">♡</div>
+                <b>03. <i>Create</i></b>
+                <p><b>Your canvas, your little world. Make whatever you want!</b></p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        made with love and a little imagination ♡
+        <br><br>
+        ⋅°❀⋆.ೃ࿔* <i>LEE ART</i> - END OF PAGE ⋅°❀⋆.ೃ࿔*
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

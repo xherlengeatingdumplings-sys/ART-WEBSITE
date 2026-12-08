@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap');
+
+* {
+    box-sizing: border-box;
+    cursor: crosshair;
+}
+
+body {
+    margin: 0;
+    padding: 12px;
+    background-image:
+        linear-gradient(
+            rgba(20, 40, 35, 0.15),
+            rgb(255 255 255)
+        ),
+        url("canvas.jpg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #15002594;
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+}
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.window {
+    max-width: 1150px;
+    min-height: 90vh;
+    margin: 15px auto;
+    background: #cd9fdb;
+    border: 3px outset #9f9c80cc;
+    box-shadow: 2px 1px 6px 7px #000000;
+}
+
+.titlebar {
+    background: #d3d3b6;
+    color: #020000;
+    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+.titlebar span:last-child {
+    background: #d1d2bf;
+    color: black;
+    padding: 0 6px;
+    border: 2px outset white;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 8px;
+    border-bottom: 2px solid #ea9beb;
+}
+.retro-btn {
+    background: #d1d2bf;
+    color: #000000;
+    border: 2px outset #ffffff;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+.retro-btn:active,
+.retro-btn.active {
+    border-style: inset;
+    background: #9c71bbad;
+}
+
+.retro-btn:hover {
+    background: #e5f1c2;
+}
+.header {
+    text-align: center;
+    padding: 40px 10px;
+
+    background-image:
+        linear-gradient(
+            rgba(228, 232, 201, 0.45),
+            rgba(228, 232, 201, 0.45)
+        ),
+        url("purplebg.jpg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-bottom: 2px solid black;
+}
+.header h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: normal;
+    margin: 0;
+    letter-spacing: -3px;
+}
+
+.header p {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.marquee {
+    background: #8081af;
+    padding: 7px;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 1px solid #56589f;
+}
+
+.marquee span {
+    display: inline-block;
+    animation: scroll 17s linear infinite;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+.main {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 10px;
+    padding: 12px;
+}
+
+.panel {
+    background: #d1d2bf;
+    border: 1px solid #e7e9b6;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 6px 5px 7px 0px #000000;
+}
+.panel h3 {
+    background: #8978ab87;
+    padding: 7px;
+    margin: -10px -10px 12px;
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+.tool {
+    width: 100%;
+    margin-bottom: 6px;
+    text-align: left;
+}
+
+.tool span {
+    margin-right: 7px;
+}
+
+label {
+    display: block;
+    margin: 12px 0 5px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #191233;
+    cursor: pointer;
+}
+
+
+input[type="color"] {
+    width: 100%;
+    height: 35px;
+    cursor: pointer;
+    border: 2px inset white;
+    background: #ddd;
+}
+
+.palette {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.swatch {
+    height: 25px;
+    border: 2px outset white;
+    cursor: pointer;
+}
+
+.swatch:active {
+    border-style: inset;
+}
+
+.workspace {
+    min-width: 0;
+}
+
+.canvas-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+    background: #ae8bb9;
+    border: 1px solid #030004;
+}
+
+.canvas-container {
+    position: relative;
+    background: #f8f6e9;
+    border: 3px inset #ddd;
+    height: 510px;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.status {
+    background: #cde0ff8a;
+    border: 1px solid #ffffff;
+    padding: 7px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 11px;
+}
+
+.gallery {
+    padding: 15px;
+    background: #d1d2bf;
+    border-top: 2px solid #7c7d6c;
+    
+}
+.gallery h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    
+}
+
+.gallery-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.art-note {
+    border: 1px dashed #000000;
+    padding: 10px;
+    flex: 1;
+    min-width: 180px;
+    text-align: center;
+    background: #b782df69;
+
+    url.art-note {
+    border: 1px dashed #55708b;
+    padding: 10px;
+    flex: 1;
+    min-width: 180px;
+    text-align: center;
+    background: #dedfc369;
+
+}
+footer {
+    padding: 12px;
+    background: #ffa6ff;
+    text-align: center;
+    font-size: 11px;
+    border-top: 1px solid #ffffff;
+}
+
+
+@media(max-width: 650px) {
+
+    body {
+        padding: 3px;
+    }
+
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .canvas-container {
+        height: 380px;
+    }
+
+    .header h1 {
+        font-size: 40px;
+    }
+
+.window {
+  position: relative;   /* makes the ribbon position itself against the window */
+}
+
+
+/* RETRO MUSIC PLAYER */
+
+.music-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  margin: 10px;
+  background: #e5e9ce;
+  border: 2px outset white;
+  box-shadow: 2px 2px 0 #92977b;
+}
+
+.music-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-icon {
+  font-size: 30px;
+  color: #65733d;
+}
+
+.music-info b {
+  display: block;
+  font-size: 11px;
+  color: #65733d;
+}
+
+.music-info small {
+  display: block;
+  margin-top: 4px;
+}
+
+.music-controls {
+  display: flex;
+  gap: 5px;
+}
+
+.music-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+}
+
+.music-volume input {
+  width: 85px;
+  accent-color: #65733d;
+  cursor: pointer;
+}
+
+@media(max-width: 650px) {
+  .music-player {
+    justify-content: center;
+  }
+}
+
+}
+}
